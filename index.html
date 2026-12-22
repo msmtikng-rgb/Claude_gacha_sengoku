@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1213);--ink:light-dark(#1d1413,#f6eeec);--sub:light-dark(#6a5855,#bfaaa6);--line:light-dark(#e2d5d2,#43302f);--den:light-dark(#fbeceb,#331c1e);--red:#c4162a;--redt:light-dark(#b01024,#ff8d92);--sumi:#17110f;--gold:#ffd84a;--star:light-dark(#96640a,#ffd84a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1213);--ink:light-dark(#1d1413,#f6eeec);--sub:light-dark(#6a5855,#bfaaa6);--line:light-dark(#e2d5d2,#43302f);--den:light-dark(#fbeceb,#331c1e);--red:#a63a3c;--head:#5f2c2f;--redt:light-dark(#b01024,#ff8d92);--sumi:#17110f;--gold:#ffd84a;--star:light-dark(#96640a,#ffd84a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -32,7 +32,7 @@ svg{display:block;width:100%;height:100%}
 </style></head><body>
 
 <style>
-header{background:var(--red);color:#fff}
+header{background:var(--head);color:#fff}
 header .w{display:flex;align-items:center;gap:12px;padding-block:12px}
 h1{font-size:clamp(25px,6.6vw,38px);flex:1;white-space:nowrap}
 .purse{display:flex;gap:14px;font-size:14px;line-height:1.2;text-align:right}
@@ -43,7 +43,7 @@ h1{font-size:clamp(25px,6.6vw,38px);flex:1;white-space:nowrap}
 <main>
 <section id="v-gacha">
 <style>
-#v-gacha{background:var(--red);color:#fff;padding-bottom:110px;margin-bottom:-84px;min-height:calc(100dvh - 64px)}
+#v-gacha{padding-bottom:16px}
 #stage{position:relative;height:min(50vh,430px);min-height:270px;overflow:hidden;background:#f3a93c}
 #stage>svg{position:absolute;inset:0}
 .maku{position:absolute;z-index:3;top:0;bottom:0;width:51%;background:#fff;transition:transform .5s cubic-bezier(.5,0,.3,1);display:flex;align-items:center;justify-content:center;border-top:14px solid var(--sumi)}
@@ -54,14 +54,14 @@ h1{font-size:clamp(25px,6.6vw,38px);flex:1;white-space:nowrap}
 #stage.shut.don{animation:don .22s 3}
 @keyframes don{50%{transform:translateY(5px)}}
 #where{display:flex;gap:8px;overflow-x:auto;padding:16px 0 14px;scrollbar-width:none}
-#where button{flex:none;background:none;border:2px solid #ffffff80;padding:4px 14px;color:#fff}
-#where button[aria-pressed=true]{background:#fff;color:#8e0c1c;border-color:#fff;font-weight:700}
+#where button{flex:none;background:none;border:2px solid var(--line);padding:4px 14px;color:var(--ink)}
+#where button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .pull{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pull button{min-height:64px;border:0;font:800 21px/1.2 "Kaisei Tokumin",serif;background:var(--sumi);color:#fff}
+.pull button{min-height:64px;border:0;font:800 21px/1.2 "Kaisei Tokumin",serif;background:light-dark(var(--sumi),#57403d);color:#fff}
 .pull button+button{background:var(--gold);color:var(--sumi)}
 .st{color:var(--star);letter-spacing:.04em;white-space:nowrap}#stage.hot .maku{background:var(--gold)}
 #v-gacha p{margin:12px 0 0;font-size:14.5px;line-height:1.6}
-#v-gacha a{color:#fff;font-weight:700}
+#v-gacha a{color:var(--redt);font-weight:700}
 </style>
 <div id="stage">
 <svg viewBox="0 0 900 430" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -144,11 +144,11 @@ dd button{border:0;background:none;padding:0;min-height:32px;text-decoration:und
 .plus{border-width:0 0 3px!important;padding-inline:0!important}.iw h3 small{font:700 14px/1 "Zen Kaku Gothic New",sans-serif;margin-left:10px;border:1.5px solid;padding:3px 7px;vertical-align:3px}.iw h3 .lo{border-style:dashed;color:var(--redt)}
 .lore{background:var(--den)}.lore .tag{border:2px dashed var(--redt);color:var(--redt)}
 .foot{position:sticky;bottom:0;background:var(--bg);display:flex;gap:10px;padding:12px 18px;border-top:1px solid var(--line)}.foot button{flex:1}
-.ten{padding:18px;background:var(--red);color:#fff}.ten h2{font-size:26px;margin-bottom:12px}
+.ten{padding:18px;background:var(--den);color:var(--ink)}.ten h2{font-size:26px;margin-bottom:12px}
 .ten .grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
 #toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--gold);color:var(--sumi);font-weight:700;padding:10px 18px;border-radius:4px;z-index:9}
 </style>
-<footer style="padding:24px 16px;font-size:14px;color:var(--sub);max-width:720px;margin:auto">逸話は事典や自治体、資料館などの公開情報をもとにまとめたものです。諸説あるものや、出典を確認できていないものも含みます。記録はお使いのブラウザに保存されます。</footer>
+<footer style="padding:24px 16px;font-size:14px;color:var(--ink);line-height:1.7;max-width:720px;margin:auto">逸話は事典や自治体、資料館などの公開情報をもとにまとめたものです。諸説あるものや、出典を確認できていないものも含みます。記録はお使いのブラウザに保存されます。</footer>
 <nav><a href="#gacha">引く</a><a href="#zukan">図鑑</a><a href="#kiwame">見極め</a></nav>
 <dialog id="card" aria-label="人物札"></dialog><dialog id="ten" aria-label="十枚の結果"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -714,7 +714,7 @@ function whereUI(){$("where").innerHTML=[["all","全国"],...REG].map(r=>`<butto
  const l=pool(),c=[l[0],l[2],l[1]];if(where==="all")c.splice(0,3,byName["伊達政宗"],byName["豊臣秀吉"],byName["本多忠勝"]);
  $("cast").innerHTML=c.map(p=>`<div>${sil(p.s,INK,"#ffd873")}</div>`).join("");head()}
 $("where").onclick=e=>{const b=e.target.closest("button");if(!b||rolling)return;where=b.dataset.w;const x=$("where").scrollLeft;whereUI();$("where").scrollLeft=x;$("where").querySelector(`[data-w=${where}]`).focus({preventScroll:true})};
-$("flags").innerHTML=[40,95,150,215,705,770,828,872].map((x,i)=>`<path fill="#17110f" d="M${x} 400V${215+i%3*22}h3V400Z"/><path fill="${i%2?"#c4162a":"#fff"}" d="M${x+3} ${218+i%3*22}h24q-4 40 0 84h-24Z"/>`).join("");
+$("flags").innerHTML=[40,95,150,215,705,770,828,872].map((x,i)=>`<path fill="#17110f" d="M${x} 400V${215+i%3*22}h3V400Z"/><path fill="${i%2?"#a63a3c":"#fff"}" d="M${x+3} ${218+i%3*22}h24q-4 40 0 84h-24Z"/>`).join("");
 // ---- 引く
 function draw(batch){const all=pool(),t=tiers(all);let x=Math.random()*t.reduce((a,k)=>a+RATE[k],0),n=t[t.length-1];
  for(const k of t){if(x<RATE[k]){n=k;break}x-=RATE[k]}
