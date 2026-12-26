@@ -14,8 +14,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1213);--ink:light-dark(#1d1413,#f6eeec);--sub:light-dark(#6a5855,#bfaaa6);--line:light-dark(#e2d5d2,#43302f);--den:light-dark(#fbeceb,#331c1e);--red:#a63a3c;--head:#5f2c2f;--redt:light-dark(#b01024,#ff8d92);--sumi:#17110f;--gold:#ffd84a;--star:light-dark(#96640a,#ffd84a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--red:#a63a3c;--head:#5f2c2f;--sumi:#17110f;--gold:#ffd84a;--bg:#fff;--ink:#1d1413;--sub:#6a5855;--line:#e2d5d2;--den:#fbeceb;--redt:#b01024;--star:#96640a;--btn:#17110f;}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1213;--ink:#f6eeec;--sub:#bfaaa6;--line:#43302f;--den:#331c1e;--redt:#ff8d92;--star:#ffd84a;--btn:#57403d;}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1213;--ink:#f6eeec;--sub:#bfaaa6;--line:#43302f;--den:#331c1e;--redt:#ff8d92;--star:#ffd84a;--btn:#57403d;}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip;padding-bottom:84px}
@@ -57,7 +58,7 @@ h1{font-size:clamp(25px,6.6vw,38px);flex:1;white-space:nowrap}
 #where button{flex:none;background:none;border:2px solid var(--line);padding:4px 14px;color:var(--ink)}
 #where button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
 .pull{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pull button{min-height:64px;border:0;font:800 21px/1.2 "Kaisei Tokumin",serif;background:light-dark(var(--sumi),#57403d);color:#fff}
+.pull button{min-height:64px;border:0;font:800 21px/1.2 "Kaisei Tokumin",serif;background:var(--btn);color:#fff}
 .pull button+button{background:var(--gold);color:var(--sumi)}
 .st{color:var(--star);letter-spacing:.04em;white-space:nowrap}#stage.hot .maku{background:var(--gold)}
 #v-gacha p{margin:12px 0 0;font-size:14.5px;line-height:1.6}
@@ -919,7 +920,9 @@ const star=p=>STAR[short(p.n)]||1,stars=p=>`<span class="st" role="img" aria-lab
 let S={frag:0,own:{},fav:{},ok:0,all:0,t:0};
 const norm=x=>({frag:Math.max(0,+x?.frag||0),own:Object.fromEntries(Object.entries(x?.own||{}).filter(([k,v])=>byName[k]&&+v>0).map(([k,v])=>[k,+v])),fav:Object.fromEntries(Object.keys(x?.fav||{}).filter(k=>x.fav[k]&&byName[k]&&+x?.own?.[k]>0).map(k=>[k,1])),ok:+x?.ok||0,all:+x?.all||0,t:+x?.t||0});
 try{const s=localStorage.getItem(KEY);if(s)S=norm(JSON.parse(s))}catch{}
+const t0=S.t;
 const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;try{const c=norm(JSON.parse(e.newValue));if(c.t>S.t){S=c;pick=null;head();if(!$("v-zukan").hidden)book()}}catch{}});
 function save(){S.t=Date.now();local();head()}
 // ---- 表示
 const have=p=>S.own[short(p.n)]||0,fav=p=>!!S.fav[short(p.n)],cnt=l=>l.filter(have).length;
@@ -974,7 +977,7 @@ let only="all",list=[];
 function book(){const o=only,rk=+$("rank").value;$("total").textContent=`${cnt(P)}/${P.length}人`;list=[];
  $("only").innerHTML=[["all","すべて"],["fav","お気に入り "+P.filter(fav).length],["have","収集済み"],["none","未収集"]].map(([k,t])=>`<button data-o="${k}" aria-pressed="${k===o}">${t}</button>`).join("");
  $("book").innerHTML=REG.map(r=>{const l=P.filter(p=>p.r===r[0]),s=l.filter(p=>(!rk||star(p)===rk)&&(o==="all"||(o==="fav"?fav(p):(o==="have")===!!have(p))));list.push(...s.filter(have));return s.length?`<section class="reg" style="background:${r[2]}"><div class="w"><h3>${r[1]}<span>${o==="fav"?s.length+"人":cnt(l)+"/"+l.length}</span></h3><div class="grid">${s.map(p=>fuda(p,{no:!have(p)})).join("")}</div></div></section>`:""}).join("")||`<p class="w">${o==="fav"&&!P.some(fav)?"お気に入りはまだありません。集めた人物の札を開き、名前の横の「お気に入り」を押すとここに並びます。":"あてはまる札はありません。"}</p>`}
-$("rank").onchange=book;
+$("rank").onchange=()=>{pick=null;book()};
 $("only").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;only=b.dataset.o;pick=null;book();$("only").querySelector(`[data-o=${only}]`).focus({preventScroll:true})};
 let pick=null;
 $("book").onclick=e=>{const f=e.target.closest(".fuda");if(!f)return;const p=byName[f.dataset.p];if(have(p))return card(p,"",list);
